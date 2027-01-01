@@ -1,0 +1,40 @@
+# Every push to main builds and signs the app. When versionCode is higher than the one in update.json,
+# the same run also releases it: the APK goes to the dist branch, then update.json tells the installed games.
+name: Build
+on:
+  push: { branches: [main], paths: ['game/**', 'apk/**', '.github/workflows/build.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: release }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq aapt zipalign apksigner dalvik-exchange libandroid-23-java default-jdk-headless > /dev/null
+      - name: Build and sign
+        env: { KEYSTORE_B64: "${{ secrets.KEYSTORE_B64 }}", KEYPASS: "${{ secrets.KEYSTORE_PASSWORD }}", NOKEY: "1" }
+        run: |
+          [ -n "$KEYSTORE_B64" ] && [ -n "$KEYPASS" ] || { echo "::error::KEYSTORE_B64 or KEYSTORE_PASSWORD is missing"; exit 1; }
+          KEYPASS="$(printf '%s' "$KEYPASS" | tr -d '[:space:]')"; export KEYPASS
+          printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > apk/key.jks || { echo "::error::KEYSTORE_B64 is cut or has extra text"; exit 1; }
+          bash apk/build.sh; rm -f apk/key.jks
+          # an app signed with another key could never be installed over the games already out there
+          apksigner verify --print-certs out/wahda-w-nos.apk | grep -q 723c4a718a9905e21315c6a75ea11925742d2d756fe36744c7d4e58ce6d7390d || { echo "::error::Signed with the wrong key"; exit 1; }
+          echo "::notice::Signed with the right key"
+      - name: Release if the version is new
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          node > /tmp/v <<'JS'
+          const fs = require('fs'), c = require('crypto'), m = fs.readFileSync('apk/AndroidManifest.xml', 'utf8'), code = +/versionCode="(\d+)"/.exec(m)[1], name = /versionName="([^"]+)"/.exec(m)[1], V = new Function('return ' + /G\.VER = (\{.*?\});/s.exec(fs.readFileSync('game/js/data.js', 'utf8'))[1])();
+          if (V.code !== code || V.name !== name) { console.error('::error::G.VER and AndroidManifest.xml do not match'); process.exit(1); }
+          const old = JSON.parse(fs.readFileSync('update.json', 'utf8')); if (code <= old.code) { console.log('same'); process.exit(0); }
+          const b = fs.readFileSync('out/wahda-w-nos.apk'); fs.writeFileSync('update.json', JSON.stringify({ code, name, url: `https://raw.githubusercontent.com/MustafaAswany/wahda-w-nos/dist/wahda-w-nos-${code}.apk`, sha256: c.createHash('sha256').update(b).digest('hex'), size: b.length, news: V.news }, null, 1)); console.log(code + ' ' + old.code + ' ' + name);
+          JS
+          cat /tmp/v; [ "$(cat /tmp/v)" = same ] && { echo "::notice::Same version, nothing released"; exit 0; }
+          read CODE OLD NAME < /tmp/v; G="git -c user.name=github-actions[bot] -c user.email=github-actions[bot]@users.noreply.github.com"; URL="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git clone -q --depth 1 -b dist "$URL" /tmp/old; mkdir /tmp/dist; cp "/tmp/old/wahda-w-nos-$OLD.apk" /tmp/dist/ || true
+          cp out/wahda-w-nos.apk /tmp/dist/wahda-w-nos.apk; cp out/wahda-w-nos.apk "/tmp/dist/wahda-w-nos-$CODE.apk"
+          (cd /tmp/dist && git init -q -b dist && git add -A && $G commit -qm "$NAME" && git push -qf "$URL" dist)
+          $G commit -qm "update.json for $NAME" update.json && git push -q origin HEAD:main
+          echo "::notice::Released $NAME"
