@@ -2,7 +2,7 @@
 (function (G) {
 'use strict';
 const KEY = 'wahda-w-nos.v1';
-const fresh = () => ({ v: 1, coins: 60, xp: 0, songs: {}, skin: 'khayam', skins: ['khayam', 'piano'], band: ['piano', 'oud'], lead: {}, journey: {}, medals: {}, stat: { songs: 0, great: 0, combo: 0, saltana: 0, win: 0, coin: 0, taps: 0, sec: 0 }, day: { n: 0, prog: {}, claim: [], done: 0 }, streak: { last: 0, n: 0, best: 0 }, gift: { last: 0, i: 0 }, week: { n: 0, pts: {}, prize: null }, coach: {}, last: null, ver: 0, set: { music: 1, sfx: .9, vib: 1, offset: 0, easy: 0, hq: 1, tap: 'tabla', play: 'auto' } });
+const fresh = () => ({ v: 1, coins: 60, xp: 0, songs: {}, skin: 'khayam', skins: ['khayam', 'piano'], band: ['piano', 'oud'], lead: {}, journey: {}, medals: {}, stat: { songs: 0, great: 0, combo: 0, saltana: 0, win: 0, coin: 0, taps: 0, sec: 0 }, day: { n: 0, prog: {}, claim: [], done: 0 }, streak: { last: 0, n: 0, best: 0 }, gift: { last: 0, i: 0 }, week: { n: 0, pts: {}, prize: null }, coach: {}, last: null, ver: 0, cat: 0, set: { music: 1, sfx: .9, vib: 1, offset: 0, easy: 0, hq: 1, tap: 'tabla', play: 'auto' } });
 const S = G.store = { d: fresh(), ok: true };
 const merge = (a, b) => { for (const k in b) if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) merge(a[k], b[k]); else if (b[k] !== undefined) a[k] = b[k]; return a; };
 S.load = raw => { try { const t = raw || localStorage.getItem(KEY); if (t) { const o = typeof t === 'string' ? JSON.parse(t) : t; if (o && o.v === 1) S.d = merge(fresh(), o); } } catch (e) { S.ok = false; } S.rollDay(); return S.d; };
