@@ -479,3 +479,4 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-
 /* the winning dance */
 .dancer { --h: min(34vh, 290px); height: var(--h); width: calc(var(--h) * .9); margin: 6px auto 0; position: relative } .dancer i { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-size: 400% 200%; transform-origin: 50% 100%; filter: drop-shadow(0 12px 9px rgba(0, 0, 0, .45)) } .csay { font: 400 21px/1.2 Rakkas; color: #ffc93f; margin: 4px 0 12px; text-shadow: 0 2px 6px rgba(0, 0, 0, .6) }
 #res .has .dancer { --h: min(25vh, 190px) } #res .dancer + .csay + .vs { margin-top: 6px !important } @media (max-height: 700px) { .dancer { --h: 168px } #res .has .dancer { --h: 130px } .csay { font-size: 18px } }
+.dancer img { position: absolute; left: 50%; bottom: 0; height: 100%; transform: translateX(-50%); filter: drop-shadow(0 12px 9px rgba(0, 0, 0, .45)) }
