@@ -1,0 +1,22 @@
+Performing Streamed Install
+Success
+installed ['1']
+go False
+CARD حدّث اللعبة | نزلت نسخة جديدة. حدّث عشان تشوف الجديد. | شلة قطط جديدة: كل ما تكسب، واحد منهم يطلع يرقصلك. | الأغنية شغالة لوحدها وإنت بتدوس معاها. ولو عايزها تطلع من دوستك، غيّرها من الإعدادات. | التحديث بقى من جوّه اللعبة. | النسخة ١٫٣، حجمها ١٣ ميجا. نجومك وأغانيك هتفضل زي ما هي. | حدّث اللعبة | بعدين
+state ready
+tap [675.6250047683716, 1685.520076904297]
+play ["play","",20.52857884761735,"running",13,[0,0,1]]
+after download حدّث اللعبة | مرة واحدة بس: اسمح لـ«واحدة ونص» تثبّت التحديثات، وارجع هنا. | شلة قطط جديدة: كل ما تكسب، واحد منهم يطلع يرقصلك. | الأغنية شغالة لوحدها وإنت بتدوس معاها. ولو عايزها تطلع من دوستك، غيّرها من الإعدادات. | التحديث بقى من جوّه اللعبة. | النسخة ١٫٣، حجمها ١٣ ميجا. نجومك وأغانيك هتفضل زي ما هي. | ثبّت التحديث | بعدين
+mCurrentFocus=Window{d627b3 u0 com.android.settings/com.android.settings.Settings$ManageAppExternalSourcesActivity}
+alive 
+mCurrentFocus=Window{28cdfa5 u0 eg.wahda.wnos/eg.wahda.wnos.Main}
+opened again
+coins kept 777
+CARD حدّث اللعبة | نزلت نسخة جديدة. حدّث عشان
+pressed Cancel
+after cancel حدّث اللعبة | نزلت نسخة جديدة. حدّث عشان تشوف الجديد. | شلة 
+pressed Install
+VERSION ['5']
+not found ('Open',) ['Friday, Jan 1', 'Messages', 'Chrome']
+pressed يلا نعزف
+crash 
