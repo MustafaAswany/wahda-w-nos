@@ -1,4 +1,4 @@
-/* واحدة ونص: is there a newer version? The Android app asks, downloads and installs; a web page is always the newest already. */
+/* ارقص يا سلطان: is there a newer version? The Android app asks, downloads and installs; a web page is always the newest already. */
 (function (G) {
 'use strict';
 const U = G.ui, S = G.store, A = G.audio, V = G.VER, ar = G.ar, $ = s => document.querySelector(s), W = () => window.WahdaApp, can = () => { const w = W(); return !!(w && w.upCheck); };
@@ -24,7 +24,7 @@ const up = G.upd = {
   card() {
     if (!N) return up.ask(); const mb = N.size ? '، حجمها ' + ar(Math.max(1, Math.round(N.size / 1048576))) + ' ميجا' : '';
     const b = { idle: ['حدّث اللعبة', 'upget'], ready: ['ثبّت التحديث', 'upin'], allow: ['ثبّت التحديث', 'upin'], in: ['ثبّت التحديث', 'upin'] }[st];
-    U.pop(`${cat('win')}<h2>حدّث اللعبة</h2><p>${st === 'load' ? 'بتنزل دلوقتي، خليك معانا' : st === 'allow' ? 'مرة واحدة بس: اسمح لـ«واحدة ونص» تثبّت التحديثات، وارجع هنا.' : 'نزلت نسخة جديدة. حدّث عشان تشوف الجديد.'}</p>${st === 'load' ? `<div class="bar3"><span style="transform:scaleX(${pct})"></span></div><p class="st3">${ar(Math.round(pct * 100))}٪</p>` : news(N.news)}<p class="vr">النسخة ${nm(N.name)}${mb}. نجومك وأغانيك هتفضل زي ما هي.</p><div class="col">${b ? `<button class="btn" data-a="${b[1]}">${b[0]}</button>` : ''}<button class="btn sm teal" data-a="uplate">${st === 'load' ? 'كمّل لعب وهي بتنزل' : 'بعدين'}</button></div>`).dataset.up = 1;
+    U.pop(`${cat('win')}<h2>حدّث اللعبة</h2><p>${st === 'load' ? 'بتنزل دلوقتي، خليك معانا' : st === 'allow' ? 'مرة واحدة بس: اسمح لـ«ارقص يا سلطان» تثبّت التحديثات، وارجع هنا.' : 'نزلت نسخة جديدة. حدّث عشان تشوف الجديد.'}</p>${st === 'load' ? `<div class="bar3"><span style="transform:scaleX(${pct})"></span></div><p class="st3">${ar(Math.round(pct * 100))}٪</p>` : news(N.news)}<p class="vr">النسخة ${nm(N.name)}${mb}. نجومك وأغانيك هتفضل زي ما هي.</p><div class="col">${b ? `<button class="btn" data-a="${b[1]}">${b[0]}</button>` : ''}<button class="btn sm teal" data-a="uplate">${st === 'load' ? 'كمّل لعب وهي بتنزل' : 'بعدين'}</button></div>`).dataset.up = 1;
   },
   late() { U.unpop(); },
   get() { if (!N) return; st = 'load'; pct = 0; up.card(); try { W().upGet(N.url, N.sha256, N.code); } catch (e) { up.step('bad'); } },

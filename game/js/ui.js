@@ -1,4 +1,4 @@
-/* واحدة ونص: every screen around the stage. */
+/* ارقص يا سلطان: every screen around the stage. */
 (function (G) {
 'use strict';
 const A = G.audio, S = G.store, $ = s => document.querySelector(s), ar = G.ar, arn = G.arn, img = (n, c, a) => `<img class="${c || ''}" src="img/c/${n}.webp" alt="${a || ''}">`;
@@ -34,7 +34,7 @@ const own = () => { const here = matchMedia('(hover: hover) and (pointer: fine)'
 const VIEW = {
   songs() {
     const [s, w] = nextSong(), d = G.daily(G.today()), dn = S.d.day.done, g = S.giftReady();
-    return `<div class="marq">${img('logo', 'logo', 'واحدة ونص')}${img('sultan', 'cat')}</div>${G.upd.strip()}
+    return `<div class="marq">${img('logo', 'logo', 'ارقص يا سلطان')}${img('sultan', 'cat')}</div>${G.upd.strip()}
     <button class="next frame c-wine" data-a="song" data-v="${s.id}"><span class="pic" style="background-image:url(${world(s.w, s.flip ? 'd' : 'n')})"></span><span class="tx"><small>${w}</small><b>${s.t}</b></span><span class="go">${ic('play')}</span></button>${own()}
     <div class="two"><button class="patch c-teal" data-a="tab" data-v="tasks"><b>تحدي النهارده</b><small>${dn ? 'خلّصته، برافو عليك' : d.mods.map(m => G.MODS[m].nm).join(' + ')}</small></button><button class="patch c-saf s-red" data-a="gift"><b>هدية اليوم</b><small>${g ? 'مستنياك من الصبح' : 'خدتها، تعالى بكرة'}</small><img src="img/u/coin.webp" alt="" style="${g ? '' : 'filter:grayscale(1);opacity:.5'}"></button></div>`
       + G.ALBUMS.map(a => { const L = G.SONGS.filter(x => x.al === a.id).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id)), n = L.reduce((t, x) => t + S.rec(x.id).s, 0); return `<div class="alb"><h2>${a.t}</h2><p>${a.d}</p><span>${ar(n)}/${ar(L.length * 3)} <i class="ic-star"></i></span></div>` + L.map(row).join(''); }).join('');
