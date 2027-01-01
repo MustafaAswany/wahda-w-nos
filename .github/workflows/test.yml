@@ -5,13 +5,13 @@ jobs:
   phone:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { api: [30, 34] } }
+    strategy: { fail-fast: false, matrix: { api: [30, 33, 35] } }
     steps:
       - uses: actions/checkout@v5
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - run: pip install websocket-client
       - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: "${{ matrix.api }}", arch: x86_64, target: google_apis, profile: pixel_5, disable-animations: true, emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim", script: "python3 run.py" }
+        with: { api-level: "${{ matrix.api }}", arch: x86_64, target: google_apis, profile: pixel_5, disable-animations: true, ram-size: 3072M, heap-size: 512M, emulator-options: "-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim", script: "python3 run.py" }
       - if: always()
         run: |
           mkdir -p res && cp -r shots/* log.txt res/ 2>/dev/null; cd res; git init -q -b out-${{ matrix.api }}; git add -A; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm out; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out-${{ matrix.api }}

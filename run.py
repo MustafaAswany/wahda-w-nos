@@ -44,7 +44,8 @@ if 'Settings' in x or 'settings' in x:
     sh('shell uiautomator dump /sdcard/u.xml'); u=sh('shell cat /sdcard/u.xml'); m=re.search(r'class="android.widget.Switch"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',u)
     if m: a,b,c,d=map(int,m.groups()); sh(f'shell input tap {(a+c)//2} {(b+d)//2}'); time.sleep(2); shot('allowed')
     say('alive',sh('shell pidof eg.wahda.wnos')); sh('shell input keyevent BACK'); time.sleep(4)
-shot('back'); say(sh('shell dumpsys window | grep mCurrentFocus'))
-press('Cancel'); time.sleep(3); shot('cancelled'); say('after cancel',p.js(POP)); p.js("document.querySelector('[data-a=upin]').click()"); time.sleep(4); shot('installer'); press('Update','Install'); time.sleep(12); shot('done'); say('VERSION',ver())
-press('Open','Done'); time.sleep(3); sh('shell am start -W -n eg.wahda.wnos/.Main'); time.sleep(14); shot('new-boot')
-w,h=map(int,re.findall(r'(\d+)x(\d+)',sh('shell wm size'))[-1]); sh('shell uiautomator dump /sdcard/u.xml'); press('يلا نعزف') ; time.sleep(5); shot('new-home'); say('crash',sh('logcat -d -b crash')[-1500:])
+shot('back'); w=sh('shell dumpsys window | grep mCurrentFocus'); say(w)
+if 'PackageInstaller' not in w and 'packageinstaller' not in w: # the phone closed the app when the permission changed: open it again, as a player would
+    say('opened again'); sh('shell am start -W -n eg.wahda.wnos/.Main'); time.sleep(3); p=page(); time.sleep(10); say('coins kept',p.js("WN.store.d.coins")); p.js("document.querySelector('#go').click()"); time.sleep(5); say('CARD',p.js(POP)[:40]); p.js("document.querySelector('[data-a=upget]').click()"); time.sleep(6)
+shot('installer'); press('Cancel'); time.sleep(3); shot('cancelled'); say('after cancel',p.js(POP)[:60]); p.js("document.querySelector('[data-a=upin]').click()"); time.sleep(5); press('Update','Install'); time.sleep(15); shot('done'); say('VERSION',ver())
+press('Open'); time.sleep(3); sh('shell am start -W -n eg.wahda.wnos/.Main'); time.sleep(14); shot('new-boot'); press('يلا نعزف'); time.sleep(5); shot('new-home'); say('crash',sh('logcat -d -b crash')[-1500:])
