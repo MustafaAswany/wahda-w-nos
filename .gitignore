@@ -1,0 +1,7 @@
+apk/key.jks
+apk/key.pass
+apk/bin/
+apk/gen/
+apk/assets/
+out/
+*.idsig

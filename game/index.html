@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>واحدة ونص</title>
+<meta name="claude:search" content="واحدة ونص: لعبة بلاط وموسيقى مصرية، دوس على البلاط مع الأغنية، أو خلّي المزيكا تطلع من دوستك. هات أي أغنية من موبايلك والعبها، أو العب ١١ لحن من سيد درويش والتراث زي الحلوة دي وزوروني كل سنة مرة وسالمة يا سلامة، ومعاهم كلاسيك بتوزيع شرقي. رحلة ع النيل من أسوان لإسكندرية، باتل ضد الفرقة أو اتنين على نفس الموبايل، وتحديات يومية. An Egyptian falling-tiles rhythm game: play any song from your own phone, or 32 built-in tunes, with a Nile journey, battles and daily challenges.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#5f0a18">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="home" class="away">
+    <header id="top"></header>
+    <div id="view"></div>
+    <nav id="tabs" aria-label="أقسام اللعبة"></nav>
+  </div>
+  <div id="sheet" role="dialog" aria-modal="true"></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="hud" class="hud"></div></div>
+  <div id="res" role="dialog" aria-modal="true"></div>
+  <div id="pop" role="dialog" aria-modal="true"></div>
+  <div id="cur" aria-live="polite"><i></i><i></i><div class="msg"><img src="img/c/sultan.webp" alt=""><b>الفرقة بتسخّن</b><p></p><div class="bar2"><span></span></div></div></div>
+  <div id="toast" aria-live="polite"></div>
+  <input id="pick" type="file" accept="audio/*,video/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" multiple hidden>
+  <div id="boot">
+    <img class="logo" src="img/c/logo.webp" alt="واحدة ونص">
+    <img class="cat" src="img/c/sultan.webp" alt="سلطان القط الطبّال">
+    <div class="thread"><i></i></div>
+    <button class="btn" id="go" hidden>يلا نعزف</button>
+    <small>من غير إعلانات، وكل الأغاني مفتوحة. علّي الصوت.</small>
+  </div>
+</div>
+<script src="js/songs.js"></script>
+<script src="js/music.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/src.js"></script>
+<script src="js/ear.js"></script>
+<script src="js/trk.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/play.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/upd.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
